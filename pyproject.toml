@@ -7,7 +7,9 @@ authors = [
     { name = "Abhinav Atla", email = "71318932+abhinavatla9@users.noreply.github.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "duckdb>=2.0.1",
+]
 
 [project.scripts]
 care-ontology = "care_ontology:main"

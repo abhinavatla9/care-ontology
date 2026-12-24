@@ -5,14 +5,30 @@ database_path = Path(__file__).resolve().parents[1]/"data"
 files = os.listdir(database_path)
 counts = []
 
-for file in files:
-    if file.endswith(".csv"):
-        query = (duckdb.sql(f"SELECT count(*) FROM '{database_path}/{file}'")).fetchall()[0][0]
-        row = {
-            "file": file,
-            "row_count": query
-        }
-        counts.append(row)
+# for file in files:
+#     if file.endswith(".csv"):
+#         query = (duckdb.sql(f"SELECT count(*) FROM '{database_path}/{file}'")).fetchall()[0][0]
+#         row = {
+#             "file": file,
+#             "row_count": query
+#         }
+#         counts.append(row)
 
-print(counts)
-duckdb.sql(f"describe '{database_path}/patients.csv'").show(max_rows=30)
+# print(counts)
+duckdb.sql(f"describe '{database_path}/medications.csv'").show(max_rows=30)
+# duckdb.sql(f"""
+#     select count(*) from (select distinct * from '{database_path}/medications.csv') 
+# """).show()
+# duckdb.sql(f"""
+#     select count(distinct patient), code, start from '{database_path}/medications.csv' group by code, start
+# """).show(max_rows=5)
+# duckdb.sql(f"""
+#     select count(*) from (select distinct patient, code, start from '{database_path}/conditions.csv')
+# """).show()
+# duckdb.sql(f"""select count(distinct patient) 
+# from '{database_path}/conditions.csv'
+# WHERE code in (90781000119102,1551000119108, 97331000119101,1501000119109, 422034002, 368581000119106) AND patient not in (
+# select patient from
+# '{database_path}/conditions.csv' where code = 44054006)
+# """).show()
+duckdb.sql(f"select patient, code, start, encounter, count(*) from '{database_path}/medications.csv' group by patient, code, start, encounter having count(*)>1 limit 5").show()

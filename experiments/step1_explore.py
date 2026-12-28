@@ -31,4 +31,5 @@ duckdb.sql(f"describe '{database_path}/medications.csv'").show(max_rows=30)
 # select patient from
 # '{database_path}/conditions.csv' where code = 44054006)
 # """).show()
-duckdb.sql(f"select patient, code, start, encounter, count(*) from '{database_path}/medications.csv' group by patient, code, start, encounter having count(*)>1 limit 5").show()
+duckdb.sql(f"select patient, code, start, encounter, stop, count(*) from '{database_path}/medications.csv' group by patient, code, start, encounter, stop having count(*)>1 limit 5").show()
+# duckdb.sql(f"select * from '{database_path}/medications.csv' where patient = 'cc0c6937-5332-8a52-79dd-b01553aae979' and code = '197361' and encounter = '183bd535-64b1-9729-be5d-1fca9e69c1cb'").show()
